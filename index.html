@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador EV1000 - ModusLab Ultimate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-gauges@2.1.7/gauge.min.js"></script>
+</head>
+<body>
+
+    <div id="setup-screen">
+        <div class="setup-box">
+            <h2>ModusLab EV1000</h2>
+            <div class="input-row"><label>Altura (cm)</label><input type="number" id="input-height" value="170"></div>
+            <div class="input-row"><label>Peso (kg)</label><input type="number" id="input-weight" value="70"></div>
+            <div class="input-row"><label>Edad</label><input type="number" id="input-age" value="55"></div>
+            <div class="input-row"><label>Sexo</label><select id="input-sex"><option value="male">Masculino</option><option value="female">Femenino</option></select></div>
+            <button class="btn-start" onclick="app.start()">INICIAR SIMULACIÓN</button>
+        </div>
+    </div>
+
+    <div id="monitor-screen" class="hidden">
+        <header class="top-bar">
+            <div class="patient-info" id="display-patient-info">--</div>
+            <div class="vitals-bar">
+                <span class="vital-item">FC <b id="val-hr" class="txt-green">--</b></span>
+                <span class="vital-item">PAM <b id="val-map-header" class="txt-red">--</b></span>
+                <span class="vital-item">RVS <b id="val-svri" class="txt-yellow">--</b></span>
+                <span class="vital-item">ScvO2 <b id="val-scvo2-header" class="txt-blue">--</b></span>
+            </div>
+            <button class="btn-exit" onclick="app.reset()">SALIR</button>
+        </header>
+
+        <div class="main-container">
+            <nav class="sidebar">
+                <div class="nav-btn active" onclick="app.switchView('physio')"><div class="icon">🫁</div><span>Physio</span></div>
+                <div class="nav-btn" onclick="app.switchView('cockpit')"><div class="icon">⏱️</div><span>Cockpit</span></div>
+            </nav>
+
+            <main class="content-area">
+                
+                <div id="view-physio" class="view-panel active physio-layout">
+                    
+                    <div class="physio-main">
+                        <div class="starling-box"><canvas id="starlingChart"></canvas></div>
+                        
+                        <div class="organ-diagram">
+                            <img src="img.png" alt="Anatomía VolumeView" class="bg-anatomy">
+
+                            <div id="pos-ivs-diagram" class="data-label"><span class="data-title">IVS</span><span class="data-value val-ivs" id="val-ivs-diagram">--</span><span class="data-unit">mL/lat/m²</span></div>
+
+                            <div id="pos-gedi" class="data-label"><span class="data-title">GEDI</span><span class="data-value val-gedi" id="val-gedi">--</span><span class="data-unit">mL/m²</span></div>
+                            <div id="pos-gef" class="data-label"><span class="data-title">GEF</span><span class="data-value val-gef" id="val-gef">--</span><span class="data-unit">%</span></div>
+                            <div id="pos-elwi" class="data-label"><span class="data-title">ELWI</span><span class="data-value val-elwi" id="val-elwi">--</span><span class="data-unit">mL/kg</span></div>
+                            <div id="pos-pvpi" class="data-label"><span class="data-title">PVPI</span><span class="data-value val-pvpi" id="val-pvpi">--</span><span class="data-unit">ind</span></div>
+                            
+                            <div id="pos-pvc" class="data-label bottom-label"><span class="data-title">PVC</span><span class="data-value txt-blue" id="val-pvc">--</span><span class="data-unit">mmHg</span></div>
+                            
+                            <div id="pos-ci" class="data-label bottom-label"><span class="data-title">IC</span><span class="data-value txt-red" id="val-ci">--</span><span class="data-unit">L/min/m²</span></div>
+                            <div id="pos-pam" class="data-label bottom-label"><span class="data-title">PAM</span><span class="data-value txt-red" id="val-pam">--</span><span class="data-unit">mmHg</span></div>
+
+                            <div id="pos-vvs" class="data-label"><span class="data-title">VVS</span><span class="data-value txt-yellow" id="val-vvs">--</span><span class="data-unit">%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="physio-sidebar">
+                        <div class="mini-gauge-box">
+                            <canvas id="gauge-p-ivs"></canvas>
+                            <div class="mini-gauge-label">IVS <small>mL/m²</small></div>
+                        </div>
+                        <div class="mini-gauge-box">
+                            <canvas id="gauge-p-vs"></canvas>
+                            <div class="mini-gauge-label">VS <small>mL</small></div>
+                        </div>
+                        <div class="mini-gauge-box">
+                            <canvas id="gauge-p-vvs"></canvas>
+                            <div class="mini-gauge-label">VVS <small>%</small></div>
+                        </div>
+                        <div class="mini-gauge-box">
+                            <canvas id="gauge-p-scvo2"></canvas>
+                            <div class="mini-gauge-label">ScvO2 <small>%</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-cockpit" class="view-panel hidden">
+                    <div class="cockpit-grid">
+                        <div class="gauge-container"><canvas id="gauge-svi"></canvas><span class="gauge-title">IVS</span></div>
+                        <div class="gauge-container"><canvas id="gauge-vvs"></canvas><span class="gauge-title">VVS</span></div>
+                        <div class="gauge-container"><canvas id="gauge-ci"></canvas><span class="gauge-title">IC</span></div>
+                        <div class="gauge-container"><canvas id="gauge-map"></canvas><span class="gauge-title">PAM</span></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div class="instructor-panel">
+            <h4>Escenarios Clínicos</h4>
+            <div class="scenario-btn normal" onclick="sim.applyScenario('normal')">🔵 Normal</div>
+            <div class="scenario-btn critical" onclick="sim.applyScenario('hemorrhage')">🔴 Shock Hipovolémico</div>
+            <div class="scenario-btn warning" onclick="sim.applyScenario('sepsis')">🟣 Shock Séptico</div>
+            <div class="scenario-btn warning" onclick="sim.applyScenario('hf')">🟠 Falla Cardíaca</div>
+        </div>
+    </div>
+    <script src="simulator.js"></script>
+</body>
+</html>

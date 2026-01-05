@@ -1,0 +1,178 @@
+/* --- ESTILO GENERAL "DARK MEDICAL UI" --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap');
+
+body {
+    background: #000;
+    color: #e0e0e0;
+    font-family: 'Roboto Condensed', sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* HEADER */
+.top-bar {
+    height: 45px;
+    background: #111;
+    border-bottom: 1px solid #222;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 25px;
+}
+.patient-info { font-size: 0.9rem; color: #888; }
+.vitals-bar { display: flex; gap: 25px; font-size: 1.1rem; }
+.vital-item b { font-weight: 700; margin-left: 5px; }
+.btn-exit { background:none; border:1px solid #444; color:#888; cursor:pointer; padding:6px 12px; border-radius:4px; transition:0.2s;}
+.btn-exit:hover { border-color: #d00; color: #d00; }
+
+/* COLORES MÉDICOS */
+.txt-green { color: #4eff4e; } .txt-red { color: #ff4444; } .txt-yellow { color: #ffd700; } .txt-blue { color: #00d2ff; }
+
+/* LAYOUT PRINCIPAL */
+.main-container { display: flex; height: calc(100vh - 46px); }
+.content-area { flex: 1; position: relative; background: #000; }
+.view-panel { width: 100%; height: 100%; display: none; }
+.view-panel.active { display: flex; } /* Cambiado para usar layouts internos */
+
+/* SIDEBAR NAVEGACIÓN (IZQUIERDA) */
+.sidebar { width: 70px; background: #111; border-right: 1px solid #222; display: flex; flex-direction: column; align-items: center; padding-top: 20px; z-index: 100; }
+.nav-btn { width: 50px; height: 50px; margin-bottom: 15px; border-radius: 12px; background: #1a1a1a; border: 1px solid #333; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s; opacity: 0.5; }
+.nav-btn.active { background: linear-gradient(180deg, #004466 0%, #002233 100%); border-color: #0088cc; opacity: 1; box-shadow: 0 0 10px rgba(0, 136, 204, 0.3); }
+.nav-btn .icon { font-size: 22px; } .nav-btn span { font-size: 9px; text-transform: uppercase; margin-top: 2px;}
+
+/* --- VISTA PHYSIO LAYOUT (GRID) --- */
+.physio-layout {
+    display: grid;
+    grid-template-columns: 1fr 240px; /* Diagrama Grande | Barra Lateral Estrecha */
+    height: 100%;
+    width: 100%;
+}
+
+.physio-main {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+/* BARRA DERECHA DE DIALES */
+.physio-sidebar {
+    background: #111;
+    border-left: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 10px 0;
+    box-shadow: inset 10px 0 20px rgba(0,0,0,0.5);
+}
+
+.mini-gauge-box {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.mini-gauge-label {
+    margin-top: -5px;
+    color: #ccc;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.mini-gauge-label small { font-size: 0.7rem; color: #777; font-weight: normal; }
+
+
+/* --- DIAGRAMA ANATÓMICO --- */
+.organ-diagram {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 4 / 3; 
+}
+.bg-anatomy { width: 100%; height: auto; object-fit: contain; opacity: 0.9; }
+
+/* NÚMEROS FLOTANTES */
+.data-label {
+    position: absolute; text-align: center;
+    text-shadow: 3px 3px 6px rgba(0,0,0,1), -2px -2px 4px rgba(0,0,0,0.8); 
+}
+.data-title { display: block; font-size: 14px; color: #ccc; font-weight: 300; letter-spacing: 1px; text-transform: uppercase; margin-bottom: -4px;}
+.data-value { display: block; font-size: 42px; font-weight: 700; line-height: 1; }
+.data-unit { font-size: 11px; color: #999; text-transform: uppercase; }
+
+/* POSICIONES EXACTAS */
+/* Centrales */
+.val-gedi { color: #ffffff; }
+#pos-gedi { top: 39%; left: 52%; transform: translate(-50%, -50%); }
+
+/* Nuevo: IVS arriba del GEDI */
+.val-ivs { color: #ffffff; }
+#pos-ivs-diagram { top: 27%; left: 52%; transform: translate(-50%, -50%); }
+
+/* Salida Cardiaca */
+.val-gef { color: #4eff4e; }
+#pos-gef  { top: 37%; left: 61%; }
+
+/* Pulmones */
+.val-elwi { color: #00d2ff; }
+#pos-elwi { top: 37%; left: 40%; }
+.val-pvpi { color: #ff9d00; }
+#pos-pvpi { top: 25%; right: 35%; }
+
+/* VVS */
+#pos-vvs  { top: 40%; left: 5%; }
+
+/* Bucle Inferior */
+.bottom-label .data-value { font-size: 36px; }
+#pos-pvc  { bottom: 31%; left: 40%; }
+#pos-ci   { bottom: 31%; right: 36%; } 
+
+/* Nuevo: PAM debajo del IC */
+#pos-pam { bottom: 14%; right: 36%; }
+
+
+/* --- EXTRAS UI --- */
+.starling-box {
+    position: absolute; top: 10px; left: 10px;
+    width: 220px; height: 150px;
+    background: rgba(20,20,20,0.8);
+    border: 1px solid #333; border-radius: 8px;
+    padding: 10px; z-index: 50;
+}
+
+.instructor-panel {
+    position: absolute; bottom: 20px; right: 20px;
+    background: rgba(15, 15, 15, 0.95);
+    border: 1px solid #333; border-radius: 8px;
+    padding: 15px; width: 200px; z-index: 200;
+}
+.instructor-panel h4 { margin: 0 0 10px 0; color: #888; font-size: 12px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 5px;}
+.scenario-btn {
+    padding: 10px; background: #252525; border: 1px solid #333;
+    color: #aaa; margin-bottom: 5px; cursor: pointer; border-radius: 4px;
+    font-size: 13px; font-weight: 500;
+}
+.scenario-btn:hover { background: #333; color: white; }
+.scenario-btn.normal { border-left: 3px solid #0088cc; }
+.scenario-btn.critical { border-left: 3px solid #ff4444; }
+.scenario-btn.warning { border-left: 3px solid #ff9d00; }
+
+/* VISTA COCKPIT (CENTRADA) */
+.cockpit-grid { 
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px; 
+    max-width: 900px; width: 100%; margin: auto; height: 100%; align-content: center;
+}
+.gauge-container { background: linear-gradient(145deg, #151515, #252525); border-radius: 20px; padding: 15px; border: 1px solid #333; display: flex; flex-direction: column; align-items: center; }
+.gauge-title { margin-top: -25px; color: #999; font-size: 1.4rem; z-index: 10; font-weight: bold; }
+
+/* SETUP SCREEN */
+#setup-screen { background: #000; display: flex; justify-content: center; align-items: center; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999; }
+.setup-box { background: #111; padding: 40px; border-radius: 12px; border: 1px solid #333; width: 340px; }
+.setup-box h2 { color: white; margin-top: 0; border-bottom: 2px solid #0088cc; padding-bottom: 15px; margin-bottom: 25px; }
+.input-row { margin-bottom: 20px; }
+.input-row label { display: block; color: #888; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; }
+.input-row input, .input-row select { width: 100%; padding: 12px; background: #222; border: 1px solid #444; color: white; border-radius: 6px; box-sizing: border-box; font-family: 'Roboto Condensed'; font-size: 1rem;}
+.btn-start { width: 100%; padding: 15px; background: linear-gradient(135deg, #0077be, #005588); color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 1.1rem; margin-top: 10px; }
+
+.hidden { display: none !important; }
